@@ -1,0 +1,15 @@
+{
+  "framework": "vitest",
+  "promptFile": "prompts/angular-testing.md",
+  "testCommand": "npx ng test --watch=false --include={spec}",
+  "testTimeoutSeconds": 300,
+  "maxAttempts": 3,
+  "temperature": 0.2,
+  "maxOutputTokens": 12000,
+  "requestTimeoutSeconds": 300,
+  "maxInputChars": 120000,
+  "minTests": 3,
+  "maxManifestFiles": 12,
+  "initDepth": 2,
+  "extraBody": { "enable_thinking": true }
+}
