@@ -1,0 +1,16 @@
+{
+  "name": "ActivityListComponent",
+  "type": "component",
+  "spec": "src/app/features/activity-list/activity-list.component.spec.ts",
+  "files": [
+    "src/app/features/activity-list/activity-list.component.ts",
+    "src/app/features/activity-list/activity-list.component.html",
+    "src/app/core/models/activity.model.ts",
+    "src/app/core/utils/relative-time.ts",
+    "src/app/features/task-filter/model/task-options.ts",
+    "src/app/core/i18n/inject-t.ts",
+    "src/app/core/i18n/language.service.ts",
+    "src/app/core/models/task.model.ts"
+  ],
+  "notes": ""
+}

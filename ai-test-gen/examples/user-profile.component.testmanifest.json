@@ -1,0 +1,12 @@
+{
+  "name": "UserProfileComponent",
+  "type": "component",
+  "spec": "src/app/user-profile/user-profile.component.spec.ts",
+  "files": [
+    "src/app/user-profile/user-profile.component.ts",
+    "src/app/user-profile/user-profile.component.html",
+    "src/app/user-profile/user.service.ts",
+    "src/app/user-profile/user.model.ts"
+  ],
+  "notes": "Optional: any extra instruction for the AI, e.g. 'the service must be mocked' or 'ignore the avatar upload feature'."
+}

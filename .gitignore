@@ -44,3 +44,7 @@ Thumbs.db
 
 #db
 mock-api/db.json
+
+.ai-test-gen/
+ai-test-gen/.env
+ai-test-gen/.env.example
