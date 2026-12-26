@@ -1,0 +1,60 @@
+name: ai-test-gen
+
+# On every pull request: generate MISSING unit tests for changed components (via ai-test-gen),
+# commit them to the PR branch, then run the whole unit-test suite.
+# Make the job "ai-tests" a required status check in branch protection (see ai-test-gen/README.md).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  # NOTE: no "paths:" filter on purpose. A required check that is skipped by a path filter stays
+  # "pending" forever. The driver exits quickly when no manifest is affected.
+
+concurrency:
+  group: ai-test-gen-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write        # push generated specs to the PR branch
+  pull-requests: write   # post the summary comment
+
+jobs:
+  ai-tests:
+    name: ai-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Skip drafts and PRs from forks (forks cannot read secrets, and must not be able to spend your quota).
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Check out the PR branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+          # Optional: a fine-grained token lets the push trigger your OTHER workflows too.
+          # Without it the default token is used (its pushes do not start new workflow runs).
+          token: ${{ secrets.AI_TEST_GEN_PUSH_TOKEN || github.token }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate missing unit tests
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+          AI_TEST_GEN_MAX_MANIFESTS: ${{ vars.AI_TEST_GEN_MAX_MANIFESTS || '5' }}
+        run: node ai-test-gen/ci-run.mjs
+
+      - name: Run all unit tests
+        run: npx ng test --watch=false
