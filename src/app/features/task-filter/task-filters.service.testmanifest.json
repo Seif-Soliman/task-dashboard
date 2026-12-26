@@ -1,0 +1,12 @@
+{
+  "name": "TaskFiltersService",
+  "type": "service",
+  "spec": "src/app/features/task-filter/task-filters.service.spec.ts",
+  "files": [
+    "src/app/features/task-filter/task-filters.service.ts",
+    "src/app/features/task-filter/model/task-filters.ts",
+    "src/app/core/models/task.model.ts",
+    "src/app/features/task-filter/model/task-options.ts"
+  ],
+  "notes": ""
+}
