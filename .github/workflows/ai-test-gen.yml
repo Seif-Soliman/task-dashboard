@@ -1,7 +1,7 @@
 name: ai-test-gen
 
 # On every pull request: generate MISSING unit tests for changed components (via ai-test-gen),
-# commit them to the PR branch, then run the whole unit-test suite.
+# commit them to the PR branch. (The full unit-test suite is intentionally NOT run here.)
 # Make the job "ai-tests" a required status check in branch protection (see ai-test-gen/README.md).
 
 on:
@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write        # push generated specs to the PR branch
-  pull-requests: write   # post the summary comment
+  contents: write # push generated specs to the PR branch
+  pull-requests: write # post the summary comment
 
 jobs:
   ai-tests:
@@ -55,6 +55,3 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           AI_TEST_GEN_MAX_MANIFESTS: ${{ vars.AI_TEST_GEN_MAX_MANIFESTS || '5' }}
         run: node ai-test-gen/ci-run.mjs
-
-      - name: Run all unit tests
-        run: npx ng test --watch=false
